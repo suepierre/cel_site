@@ -161,7 +161,7 @@ a:hover{color:#FE6453}
       <div style="position:absolute;left:0;right:0;bottom:0;pointer-events:none;padding:0 clamp(24px,4.4vw,80px) clamp(48px,6vw,88px);display:flex;flex-direction:column;gap:24px;max-width:1200px">
         <span style="font-family:ResidenzMono;font-size:11px;letter-spacing:0.3em;color:#FE6453">OUR MISSION</span>
         <h1 style="margin:0;color:#FFFFFF;font-size:clamp(34px,4.6vw,74px);line-height:1.08;font-family:'ABC Gramercy Display','ABC Gramercy',Georgia,serif;font-weight:500;letter-spacing:0;text-wrap:pretty;max-width:22ch">Critical Ecology Lab</h1>
-        <p style="margin:0;color:rgba(255,255,255,0.86);font-size:19px;line-height:1.2;font-weight:400;letter-spacing:0;max-width:50ch">Working towards a functioning Earth system and a just society through their inherent connection.</p>
+        <p style="margin:0;color:rgba(255,255,255,0.86);font-size:19px;line-height:1.2;font-weight:400;letter-spacing:0;max-width:50ch">Science, training and cultural organizing towards a functioning Earth system and a just society.</p>
       </div>
     </section>
   </sc-if>
@@ -178,6 +178,28 @@ a:hover{color:#FE6453}
         <div style="grid-column:span 1;overflow:hidden"><image-slot id="home-mos-3" shape="rect" fit="cover" src="./lab-portrait-seated.jpg" placeholder="SPLASH C — portrait"></image-slot></div>
         <div style="grid-column:span 2;overflow:hidden"><image-slot id="home-mos-4" shape="rect" fit="cover" src="./field-team-understory.jpg" credit="Photo by Sophia Ramirez" placeholder="SPLASH D — convening, wide"></image-slot></div>
         <div style="grid-column:span 4;overflow:hidden"><image-slot id="home-mos-5" shape="rect" fit="cover" src="./sugarcane-dusk.jpg" placeholder="SPLASH E — landscape, panoramic crop"></image-slot></div>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ cefaOpen }}" hint-placeholder-val="{{ true }}">
+    <section style="padding:clamp(40px,4.6vw,68px) clamp(20px,2.6vw,40px);border-bottom:1px solid #D8D8D8;background:#000000;color:#FFFFFF">
+      <div data-m="one" style="max-width:1560px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,3.6vw,64px);align-items:end">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <span style="font-family:ResidenzMono;font-size:11px;letter-spacing:0.28em;color:#CEE13E">APPLICATIONS OPEN · CEFA 2027</span>
+          <h2 style="margin:0;font-size:clamp(26px,2.8vw,42px);line-height:1.1;font-family:'ABC Gramercy Display','ABC Gramercy',Georgia,serif;font-weight:500;letter-spacing:0;text-wrap:pretty">The Critical Ecology Field Academy is accepting applications.</h2>
+          <p style="margin:0;font-size:clamp(15px,1.2vw,18px);line-height:1.45;color:#D8D8D8;max-width:56ch;text-wrap:pretty">A 16-week incubator where professionals learn critical ecology, the study of how power shapes environmental outcomes, and apply it to their own work.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:18px;align-items:flex-start">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <span style="font-family:ResidenzMono;font-size:10.5px;letter-spacing:0.24em;color:#9A9A9A">DEADLINE</span>
+            <span style="font-size:20px;font-weight:500">29 November 2026, 11:59 PM Pacific</span>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdYi4NH29b-M_9wRJ3p-GJxXfUeScDZpRKIDder4jdmzJ7LaA/viewform?usp=header" target="_blank" rel="noopener" style="font-size:14.5px;font-weight:500;background:#CEE13E;color:#000000;padding:14px 26px;border-radius:2px;transition:background .2s,color .2s" style-hover="background:#FFFFFF;color:#000000">Apply now</a>
+            <a href="#" onClick="{{ goCefa }}" style="font-size:14.5px;font-weight:500;border:1px solid #FFFFFF;color:#FFFFFF;padding:14px 26px;border-radius:2px;transition:background .2s,color .2s" style-hover="background:#FFFFFF;color:#000000">Program details</a>
+          </div>
+        </div>
       </div>
     </section>
   </sc-if>
@@ -205,28 +227,12 @@ a:hover{color:#FE6453}
 
   
 
-  <section style="padding:clamp(52px,6vw,88px) clamp(20px,2.6vw,40px);border-bottom:1px solid #D8D8D8">
-    <div style="max-width:1560px;margin:0 auto;display:flex;flex-direction:column;gap:38px">
-      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap">
-        <div style="display:flex;flex-direction:column;gap:14px;max-width:640px">
-          <span style="font-family:ResidenzMono;font-size:11px;letter-spacing:0.28em;color:#5478BE">PRESS &amp; LAB UPDATES</span>
-          <h2 style="margin:0;font-size:clamp(24px,2.3vw,34px);line-height:1.1;font-family:'ABC Gramercy Display','ABC Gramercy',Georgia,serif;font-weight:500;letter-spacing:0">Updates and press from the Lab.</h2>
-        </div>
-        <a href="#" onClick="{{ goNews }}" style="font-family:ResidenzMono;font-size:11px;letter-spacing:0.22em;border-bottom:1px solid #000000;padding-bottom:4px">ALL PRESS &amp; LAB UPDATES</a>
+  <section style="border-bottom:1px solid #D8D8D8">
+    <div style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#000000">
+      <div style="position:absolute;inset:0;container-type:size;opacity:{{ vidOpacity }};transition:opacity 1.4s ease;pointer-events:none">
+        <iframe ref="{{ vidRef }}" tabindex="-1" aria-hidden="true" src="https://www.youtube-nocookie.com/embed/GjHJLmInCzE?rel=0&amp;enablejsapi=1&amp;mute=1&amp;playsinline=1&amp;loop=1&amp;playlist=GjHJLmInCzE&amp;controls=0&amp;disablekb=1&amp;iv_load_policy=3&amp;fs=0&amp;modestbranding=1&amp;cc_load_policy=0&amp;cc_lang_pref=none" title="Critical Ecology Lab video" style="position:absolute;top:50%;left:50%;width:max(100cqw,177.78cqh);height:max(56.25cqw,100cqh);transform:translate(-50%,-50%);border:0;pointer-events:none" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px">
-        <sc-for list="{{ newsItems }}" as="p" hint-placeholder-count="3">
-          <a href="#" onClick="{{ p.go }}" style="display:flex;flex-direction:column;gap:16px">
-            <div style="height:280px;overflow:hidden">
-              <div style="width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1)" style-hover="transform:scale(1.05)">
-                <image-slot id="{{ p.slot }}" shape="rect" fit="{{ p.fit }}" src="{{ p.src }}" placeholder="{{ p.ph }}"></image-slot>
-              </div>
-            </div>
-            <span style="font-family:ResidenzMono;font-size:10.5px;letter-spacing:0.22em;color:#5478BE">{{ p.meta }}</span>
-            <span style="font-size:23px;font-weight:500;line-height:1.2;letter-spacing:0">{{ p.label }}</span>
-          </a>
-        </sc-for>
-      </div>
+      <button onClick="{{ toggleSound }}" aria-label="{{ soundLabel }}" style="position:absolute;right:clamp(16px,2.6vw,40px);bottom:clamp(16px,2.6vw,40px);display:flex;align-items:center;gap:8px;padding:9px 14px;background:rgba(0,0,0,0.55);color:#FFFFFF;border:1px solid rgba(255,255,255,0.4);border-radius:999px;font-family:ResidenzMono;font-size:10.5px;letter-spacing:0.22em;cursor:pointer;transition:background .3s" style-hover="background:#000000">{{ soundLabel }}</button>
     </div>
   </section><section style="padding:clamp(52px,6vw,88px) clamp(20px,2.6vw,40px);border-bottom:1px solid #D8D8D8;background:#D4EED5">
     <div style="max-width:1560px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
@@ -317,6 +323,48 @@ a:hover{color:#FE6453}
       </div>
     </div>
   </section>
+
+  <sc-if value="{{ cefaApply }}" hint-placeholder-val="{{ false }}">
+    <section style="padding:clamp(40px,4.6vw,64px) clamp(20px,2.6vw,40px);border-bottom:1px solid #D8D8D8;background:#000000;color:#FFFFFF">
+      <div data-m="one" style="max-width:1560px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,3.6vw,64px);align-items:start">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <span style="font-family:ResidenzMono;font-size:11px;letter-spacing:0.28em;color:#CEE13E">APPLICATIONS OPEN</span>
+          <h2 style="margin:0;font-size:clamp(24px,2.4vw,36px);line-height:1.12;font-family:'ABC Gramercy Display','ABC Gramercy',Georgia,serif;font-weight:500;letter-spacing:0;text-wrap:pretty">Apply to the 2027 Critical Ecology Field Academy.</h2>
+          <p style="margin:0;font-size:16px;line-height:1.5;color:#D8D8D8;max-width:56ch;text-wrap:pretty">CEFA is a 16-week incubator where professionals learn critical ecology, the study of how power shapes environmental outcomes, and apply it to their own work.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;padding-top:6px">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdYi4NH29b-M_9wRJ3p-GJxXfUeScDZpRKIDder4jdmzJ7LaA/viewform?usp=header" target="_blank" rel="noopener" style="font-size:14.5px;font-weight:500;background:#CEE13E;color:#000000;padding:14px 26px;border-radius:2px;transition:background .2s" style-hover="background:#FFFFFF">Open the application</a>
+            <a href="https://docs.google.com/document/d/16edN6qfDNnQJhvfaeuKgX_yXmPWkhLMIkWeHFSIm-PA/edit?tab=t.0" target="_blank" rel="noopener" style="font-size:14.5px;font-weight:500;border:1px solid #FFFFFF;color:#FFFFFF;padding:14px 26px;border-radius:2px;transition:background .2s,color .2s" style-hover="background:#FFFFFF;color:#000000">Full application details</a>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;border-top:1px solid #6E6E6E">
+          <div style="display:grid;grid-template-columns:minmax(110px,150px) minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid #6E6E6E">
+            <span style="font-family:ResidenzMono;font-size:10.5px;letter-spacing:0.22em;color:#9A9A9A;padding-top:3px">DEADLINE</span>
+            <span style="font-size:17px;font-weight:500">29 November 2026, 11:59 PM Pacific</span>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(110px,150px) minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid #6E6E6E">
+            <span style="font-family:ResidenzMono;font-size:10.5px;letter-spacing:0.22em;color:#9A9A9A;padding-top:3px">FORMAT</span>
+            <span style="font-size:17px">16-week incubator</span>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(110px,150px) minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid #6E6E6E">
+            <span style="font-family:ResidenzMono;font-size:10.5px;letter-spacing:0.22em;color:#9A9A9A;padding-top:3px">DECISIONS</span>
+            <span style="font-size:17px">Early January 2027</span>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(110px,150px) minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid #6E6E6E">
+            <span style="font-family:ResidenzMono;font-size:10.5px;letter-spacing:0.22em;color:#9A9A9A;padding-top:3px">ORIENTATION</span>
+            <span style="font-size:17px">1 April 2027</span>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(110px,150px) minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid #6E6E6E">
+            <span style="font-family:ResidenzMono;font-size:10.5px;letter-spacing:0.22em;color:#9A9A9A;padding-top:3px">VIRTUAL</span>
+            <span style="font-size:17px">Eight live sessions, every other Thursday, April to 8 July 2027</span>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(110px,150px) minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid #6E6E6E">
+            <span style="font-family:ResidenzMono;font-size:10.5px;letter-spacing:0.22em;color:#9A9A9A;padding-top:3px">IN PERSON</span>
+            <span style="font-size:17px">Mid-July 2027 · locations to be announced</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </sc-if>
 
   <sc-for list="{{ blocks }}" as="b" hint-placeholder-count="3">
     <section style="padding:clamp(46px,5.2vw,76px) clamp(20px,2.6vw,40px);border-bottom:1px solid #D8D8D8">
@@ -611,7 +659,7 @@ a:hover{color:#FE6453}
     </div>
     <div style="position:absolute;top:20px;right:20px;display:flex;align-items:center;gap:8px">
       <span style="font-family:ResidenzMono;font-size:11px;letter-spacing:0.2em;color:#FFFFFF;min-width:52px;text-align:right">{{ zoomPct }}</span>
-      <a href="#" onClick="{{ zoomOut }}" style="width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1;color:#FFFFFF;border:1px solid rgba(255,255,255,0.45);border-radius:2px" style-hover="background:#FFFFFF;color:#000000">&#8722;</a>
+      <a href="#" onClick="{{ zoomOut }}" style="width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1;color:#FFFFFF;border:1px solid rgba(255,255,255,0.45);border-radius:2px" style-hover="background:#FFFFFF;color:#000000">−</a>
       <a href="#" onClick="{{ zoomIn }}" style="width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1;color:#FFFFFF;border:1px solid rgba(255,255,255,0.45);border-radius:2px" style-hover="background:#FFFFFF;color:#000000">+</a>
       <a href="#" onClick="{{ zoomReset }}" style="height:38px;display:flex;align-items:center;padding:0 14px;font-family:ResidenzMono;font-size:10.5px;letter-spacing:0.2em;color:#FFFFFF;border:1px solid rgba(255,255,255,0.45);border-radius:2px" style-hover="background:#FFFFFF;color:#000000">RESET</a>
       <a href="#" onClick="{{ closeZoom }}" style="height:38px;display:flex;align-items:center;padding:0 14px;font-family:ResidenzMono;font-size:10.5px;letter-spacing:0.2em;color:#FFFFFF;border:1px solid rgba(255,255,255,0.45);border-radius:2px" style-hover="background:#FFFFFF;color:#000000">CLOSE</a>
@@ -752,8 +800,7 @@ const PAGES = {
         c('Compare soil characteristics', 'Physical and chemical soil properties across a network of secondary forests on former cane land.', 'Soil horizon profile', 'SOILS', 'ecological-scars'),
         c('Trace sugarcane carbon', 'Determine whether soil carbon derived from sugarcane remains in the soils today.', 'Stable isotope sample prep', 'ISOTOPES', 'ecological-scars'),
         c('Compare microbial communities', 'Fungal and bacterial/archaeal community characteristics between former cane fields and unplanted soils.', 'Microscope image', 'MICROBES', 'ecological-scars'),
-        c('Compare plant diversity', 'Species and functional diversity across former plantation forests of different ages.', 'Understory vegetation survey', 'VEGETATION', 'ecological-scars'),
-        c('Map elevation and refuge', 'Spatial and temporal relationships between elevation, plantation establishment, maroon forest refuges, and present-day soil ecology and biodiversity.', 'Topographic map', 'LANDSCAPE', 'ecological-scars')
+        c('Compare plant diversity', 'Species and functional diversity across former plantation forests of different ages.', 'Understory vegetation survey', 'VEGETATION', 'ecological-scars')
       ]),
       LIST('Current status', 'MOST RECENT FIRST', [
         c('Sampling expands to 7 of 20 sites', 'Soil sampling and vegetation surveys conducted; preliminary soils data being analysed. NSF EAGER grant awarded.', 'Field team sampling', 'CURRENT', 'ecological-scars', 'https://www.nsf.gov/awardsearch/showAward?AWD_ID=2347365', undefined, 'EAGER: Analyzing the Long-Term Soil Biogeochemistry Impacts of Plantation Agriculture and Implications for the Anthropocene Through Community-Engaged Research and Education.', '2024'),
@@ -1060,7 +1107,6 @@ const PAGES = {
     stand: 'The Critical Ecology Field Academy prepares early-career adults working in environment-related fields to better understand and mitigate the climate crisis by addressing the roles of power and inequality shaping ecosystems and society.',
     slot: 'LEFA cohort in the field',
     blocks: [
-      T('Application coming soon', 'Next program Spring 2027.'),
       LIST('Learn more', 'VIDEO', [
         c('Watch this video to learn more', 'A short introduction to the Field Academy.', 'Video still', 'WATCH', 'lefa', 'https://youtu.be/3b3SopUDFSI?si=vAKPaw_bMh65jJTg', 'https://img.youtube.com/vi/3b3SopUDFSI/maxresdefault.jpg')
       ]),
@@ -1564,6 +1610,24 @@ const CONTACT_ENDPOINT = '';
 // ---------------------------------------------------------------------------
 
 class Component extends DCLogic {
+  // Homepage video: muted autoplay when half on screen, pause when scrolled away.
+  vidRef = el => {
+    if (this._vidObs) { this._vidObs.disconnect(); this._vidObs = null; }
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const cmd = (f, ...args) => { try { el.contentWindow.postMessage(JSON.stringify({ event: 'command', func: f, args }), '*'); } catch (e) {} };
+    this._vidCmd = cmd;
+    const capsOff = () => { cmd('unloadModule', 'captions'); cmd('unloadModule', 'cc'); };
+    const play = () => { cmd('playVideo'); capsOff(); setTimeout(capsOff, 1500); if (!this.state.vidShown) setTimeout(() => this.setState({ vidShown: true }), 900); };
+    const box = el.parentElement.parentElement;
+    this._vidObs = new IntersectionObserver(es => es.forEach(e => e.intersectionRatio >= 0.4 ? play() : cmd('pauseVideo')), { threshold: [0, 0.4, 1] });
+    el.addEventListener('load', () => this._vidObs && this._vidObs.observe(box));
+  };
+  toggleSound = () => {
+    const on = !this.state.vidSound;
+    if (this._vidCmd) this._vidCmd(on ? 'unMute' : 'mute');
+    this.setState({ vidSound: on });
+  };
+  componentWillUnmount() { if (this._vidObs) this._vidObs.disconnect(); }
   state = { route: 'home', mega: null, menuOpen: false, sortDirs: {}, nl: 'idle', cf: 'idle', notice: false, zoom: null, zoomAlt: '', zoomScale: 1, zoomX: 0, zoomY: 0 };
 
   submitTo(endpoint, form, key) {
@@ -1825,6 +1889,10 @@ class Component extends DCLogic {
       menuOpen: this.state.menuOpen, menuClosed: !this.state.menuOpen,
       toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }),
       isHome: route === 'home', isPage: route !== 'home',
+      // CEFA 2027 application: closes 29 Nov 2026, 11:59 PM Pacific (= 30 Nov 07:59 UTC). Both blocks hide after.
+      cefaOpen: Date.now() < Date.UTC(2026, 10, 30, 7, 59, 59),
+      cefaApply: route === 'lefa' && Date.now() < Date.UTC(2026, 10, 30, 7, 59, 59),
+      goCefa: this.go('lefa'),
       homeSplit: home === 'split', homeFull: home === 'fullbleed', homeMosaic: home === 'mosaic',
       ...nlVals,
       navItems, navSections, crumbs,
@@ -1836,6 +1904,10 @@ class Component extends DCLogic {
       pageSlotFit: route === 'post-pritzker' ? 'contain' : 'cover',
       pageSlotId: route + '-lead', pageSlotHint: page ? page.slot : '', pageSlotSrc: heroSrc,
       blocks,
+      vidRef: this.vidRef,
+      vidOpacity: this.state.vidShown ? 1 : 0,
+      toggleSound: this.toggleSound,
+      soundLabel: this.state.vidSound ? 'SOUND OFF' : 'SOUND ON',
       goHome: this.go('home'), goDonate: this.go('donate'), goResearch: this.go('research'),
       goAbout: this.go('about'), goNews: this.go('news'),
       quickLinks: [
