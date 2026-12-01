@@ -193,7 +193,7 @@ a:hover{color:#FE6453}
         <div style="display:flex;flex-direction:column;gap:18px;align-items:flex-start">
           <div style="display:flex;flex-direction:column;gap:4px">
             <span style="font-family:ResidenzMono;font-size:10.5px;letter-spacing:0.24em;color:#9A9A9A">DEADLINE</span>
-            <span style="font-size:20px;font-weight:500">29 November 2026, 11:59 PM Pacific</span>
+            <span style="font-size:20px;font-weight:500">14 December 2026, 11:59 PM Pacific</span>
           </div>
           <div style="display:flex;gap:12px;flex-wrap:wrap">
             <a href="https://docs.google.com/forms/d/e/1FAIpQLSdYi4NH29b-M_9wRJ3p-GJxXfUeScDZpRKIDder4jdmzJ7LaA/viewform?usp=header" target="_blank" rel="noopener" style="font-size:14.5px;font-weight:500;background:#CEE13E;color:#000000;padding:14px 26px;border-radius:2px;transition:background .2s,color .2s" style-hover="background:#FFFFFF;color:#000000">Apply now</a>
@@ -339,7 +339,7 @@ a:hover{color:#FE6453}
         <div style="display:flex;flex-direction:column;border-top:1px solid #6E6E6E">
           <div style="display:grid;grid-template-columns:minmax(110px,150px) minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid #6E6E6E">
             <span style="font-family:ResidenzMono;font-size:10.5px;letter-spacing:0.22em;color:#9A9A9A;padding-top:3px">DEADLINE</span>
-            <span style="font-size:17px;font-weight:500">29 November 2026, 11:59 PM Pacific</span>
+            <span style="font-size:17px;font-weight:500">14 December 2026, 11:59 PM Pacific</span>
           </div>
           <div style="display:grid;grid-template-columns:minmax(110px,150px) minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid #6E6E6E">
             <span style="font-family:ResidenzMono;font-size:10.5px;letter-spacing:0.22em;color:#9A9A9A;padding-top:3px">FORMAT</span>
@@ -1889,9 +1889,9 @@ class Component extends DCLogic {
       menuOpen: this.state.menuOpen, menuClosed: !this.state.menuOpen,
       toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }),
       isHome: route === 'home', isPage: route !== 'home',
-      // CEFA 2027 application: closes 29 Nov 2026, 11:59 PM Pacific (= 30 Nov 07:59 UTC). Both blocks hide after.
-      cefaOpen: Date.now() < Date.UTC(2026, 10, 30, 7, 59, 59),
-      cefaApply: route === 'lefa' && Date.now() < Date.UTC(2026, 10, 30, 7, 59, 59),
+      // CEFA 2027 application: closes 14 Dec 2026, 11:59 PM Pacific (= 15 Dec 07:59 UTC). Both blocks hide after.
+      cefaOpen: Date.now() < Date.UTC(2026, 11, 15, 7, 59, 59),
+      cefaApply: route === 'lefa' && Date.now() < Date.UTC(2026, 11, 15, 7, 59, 59),
       goCefa: this.go('lefa'),
       homeSplit: home === 'split', homeFull: home === 'fullbleed', homeMosaic: home === 'mosaic',
       ...nlVals,
