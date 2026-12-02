@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="./logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="./logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="./logo/apple-touch-icon.png">
 <script src="./support.js"></script>
 </head>
 <body>
@@ -64,9 +67,8 @@ a:hover{color:#FE6453}
 <sc-if value="{{ navBar }}" hint-placeholder-val="{{ true }}">
 <header style="position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.94);backdrop-filter:blur(10px);border-bottom:1px solid #D8D8D8">
   <div style="max-width:1560px;margin:0 auto;padding:12px clamp(16px,2.6vw,40px);min-height:74px;display:flex;align-items:center;flex-wrap:wrap;gap:10px clamp(14px,2.4vw,44px)">
-    <a href="#" onClick="{{ goHome }}" style="display:flex;flex-direction:column;gap:1px;flex:none">
-      <span style="font-weight:700;font-size:clamp(13px,1.15vw,17px);letter-spacing:0.13em;line-height:1;white-space:nowrap">CRITICAL ECOLOGY</span>
-      <span style="font-family:ResidenzMono;font-size:clamp(9px,0.72vw,10.5px);letter-spacing:0.34em;color:#FE6453;line-height:1">LAB</span>
+    <a href="#" onClick="{{ goHome }}" aria-label="Critical Ecology Lab, home" style="display:flex;align-items:center;flex:none">
+      <img src="./logo/cel-logo-header.svg" alt="Critical Ecology Lab" style="display:block;height:clamp(24px,2.5vw,38px);width:auto">
     </a>
     <nav data-m="nav" style="display:flex;align-items:center;flex-wrap:wrap;gap:8px clamp(13px,1.7vw,30px);margin-left:auto">
       <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="6">
@@ -98,9 +100,8 @@ a:hover{color:#FE6453}
 <sc-if value="{{ navMinimal }}" hint-placeholder-val="{{ false }}">
 <header style="position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.94);backdrop-filter:blur(10px);border-bottom:1px solid #D8D8D8">
   <div style="max-width:1560px;margin:0 auto;padding:12px clamp(16px,2.6vw,40px);min-height:74px;display:flex;align-items:center;gap:clamp(16px,2.4vw,40px)">
-    <a href="#" onClick="{{ goHome }}" style="display:flex;flex-direction:column;gap:1px;flex:none">
-      <span style="font-weight:700;font-size:clamp(13px,1.15vw,17px);letter-spacing:0.13em;line-height:1;white-space:nowrap">CRITICAL ECOLOGY</span>
-      <span style="font-family:ResidenzMono;font-size:clamp(9px,0.72vw,10.5px);letter-spacing:0.34em;color:#FE6453;line-height:1">LAB</span>
+    <a href="#" onClick="{{ goHome }}" aria-label="Critical Ecology Lab, home" style="display:flex;align-items:center;flex:none">
+      <img src="./logo/cel-logo-header.svg" alt="Critical Ecology Lab" style="display:block;height:clamp(24px,2.5vw,38px);width:auto">
     </a>
     <div style="display:flex;align-items:center;gap:clamp(10px,1.4vw,18px);margin-left:auto">
       <a href="#" onClick="{{ goDonate }}" style="font-size:clamp(12px,1.02vw,14.5px);font-weight:500;white-space:nowrap;color:#FFFFFF;background:#000000;padding:10px clamp(14px,1.6vw,22px);border-radius:2px;transition:background .2s" style-hover="background:#CEE13E;color:#000000">Donate</a>
@@ -633,6 +634,9 @@ a:hover{color:#FE6453}
       </div>
     </div>
     </sc-if>
+    <a href="#" onClick="{{ goHome }}" aria-label="Critical Ecology Lab, home" style="display:flex;align-self:flex-start">
+      <img src="./logo/cel-logo-footer-white.svg" alt="Critical Ecology Lab" style="display:block;height:clamp(36px,3.4vw,52px);width:auto">
+    </a>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:36px 28px">
       <sc-for list="{{ navSections }}" as="s" hint-placeholder-count="7">
         <div style="display:flex;flex-direction:column;gap:12px">
