@@ -185,7 +185,8 @@ a:hover{color:#FE6453}
 
   <sc-if value="{{ cefaOpen }}" hint-placeholder-val="{{ true }}">
     <section style="padding:clamp(40px,4.6vw,68px) clamp(20px,2.6vw,40px);border-bottom:1px solid #D8D8D8;background:#000000;color:#FFFFFF">
-      <div data-m="one" style="max-width:1560px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,3.6vw,64px);align-items:end">
+      <div data-m="one" style="max-width:1560px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,3.6vw,64px);align-items:center">
+        <img src="./logo/crest/cel-education-crest-reversed.svg" alt="Critical Ecology Field Academy crest" style="display:block;height:clamp(200px,19vw,280px);width:auto;max-width:100%">
         <div style="display:flex;flex-direction:column;gap:18px">
           <span style="font-family:ResidenzMono;font-size:11px;letter-spacing:0.28em;color:#CEE13E">APPLICATIONS OPEN · CEFA 2027</span>
           <h2 style="margin:0;font-size:clamp(26px,2.8vw,42px);line-height:1.1;font-family:'ABC Gramercy Display','ABC Gramercy',Georgia,serif;font-weight:500;letter-spacing:0;text-wrap:pretty">The Critical Ecology Field Academy is accepting applications.</h2>
@@ -317,11 +318,18 @@ a:hover{color:#FE6453}
         <h1 style="margin:0;font-size:clamp(32px,3.9vw,64px);line-height:1.1;font-family:'ABC Gramercy Display','ABC Gramercy',Georgia,serif;font-weight:500;letter-spacing:0;text-wrap:pretty">{{ pageTitle }}</h1><p style="margin:0;font-size:18px;line-height:1.2;font-weight:400;letter-spacing:0;color:#313131;max-width:54ch;text-wrap:pretty">{{ pageStandfirst }}</p>
         
       </div>
+      <sc-if value="{{ pageCrest }}" hint-placeholder-val="{{ false }}">
+        <div style="height:300px;display:flex;align-items:center;justify-content:center">
+          <img src="./logo/crest/cel-education-crest-positive.svg" alt="Critical Ecology Field Academy crest" style="display:block;height:100%;width:auto;max-width:100%">
+        </div>
+      </sc-if>
+      <sc-if value="{{ pageNoCrest }}" hint-placeholder-val="{{ true }}">
       <div style="height:300px;overflow:hidden">
         <div style="width:100%;height:100%;transition:transform .9s cubic-bezier(.2,.7,.2,1)" style-hover="transform:scale(1.04)">
           <image-slot id="{{ pageSlotId }}" shape="rect" fit="{{ pageSlotFit }}" src="{{ pageSlotSrc }}" credit="{{ pageSlotCredit }}" placeholder="{{ pageSlotHint }}"></image-slot>
         </div>
       </div>
+      </sc-if>
     </div>
   </section>
 
@@ -387,6 +395,26 @@ a:hover{color:#FE6453}
           </div>
         </sc-if>
 
+        <sc-if value="{{ b.isCrest }}" hint-placeholder-val="{{ false }}">
+          <div data-m="one" style="display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:clamp(28px,4vw,64px);align-items:center">
+            <div style="background:#D9D8FD;display:flex;align-items:center;justify-content:center;padding:clamp(28px,3vw,48px)">
+              <img src="./logo/crest/cel-education-crest-positive.svg" alt="Critical Ecology Field Academy crest" style="display:block;width:100%;max-width:420px;height:auto">
+            </div>
+            <div style="display:flex;flex-direction:column;gap:22px">
+              <h2 style="margin:0;font-size:clamp(23px,2.2vw,32px);line-height:1.1;font-family:'ABC Gramercy Display','ABC Gramercy',Georgia,serif;font-weight:500;letter-spacing:0;text-wrap:pretty">{{ b.h }}</h2>
+              <p style="margin:0;font-family:'ABC Gramercy','ABC Gramercy Display',Georgia,serif;font-size:18px;line-height:1.4;font-weight:350;color:#313131;max-width:60ch;text-wrap:pretty">{{ b.crestIntro }}</p>
+              <div style="display:flex;flex-direction:column;border-top:1px solid #D8D8D8">
+                <sc-for list="{{ b.crestItems }}" as="ci" hint-placeholder-count="5">
+                  <div style="display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid #D8D8D8">
+                    <span style="font-family:ResidenzMono;font-size:10.5px;letter-spacing:0.2em;color:#6E6E6E;line-height:1.6">{{ ci.k }}</span>
+                    <p style="margin:0;font-family:'ABC Gramercy','ABC Gramercy Display',Georgia,serif;font-size:16.5px;line-height:1.4;font-weight:350;color:#313131;text-wrap:pretty">{{ ci.v }}</p>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
         <sc-if value="{{ b.isPhoto }}" hint-placeholder-val="{{ false }}">
           <figure style="margin:0;display:flex;flex-direction:column;gap:14px">
             <div style="height:{{ b.hgt }};overflow:hidden">
@@ -420,7 +448,7 @@ a:hover{color:#FE6453}
             <div data-m="cards" style="display:grid;grid-template-columns:{{ b.grid }};gap:22px">
               <sc-for list="{{ b.items }}" as="i" hint-placeholder-count="3">
                 <a href="#" onClick="{{ i.go }}" style="display:flex;flex-direction:column;gap:15px;transition:transform .3s;cursor:{{ i.cursor }}" style-hover="transform:{{ i.lift }}">
-                  <div style="height:230px;overflow:hidden;background:#E1E1E1"><image-slot id="{{ i.slot }}" shape="rect" fit="cover" src="{{ i.src }}" credit="{{ i.cred }}" placeholder="{{ i.ph }}"></image-slot></div>
+                  <div style="height:230px;box-sizing:border-box;padding:{{ i.pad }};overflow:hidden;background:{{ i.bg }}"><image-slot id="{{ i.slot }}" shape="rect" fit="{{ i.fit }}" src="{{ i.src }}" credit="{{ i.cred }}" placeholder="{{ i.ph }}"></image-slot></div>
                   <span style="font-family:ResidenzMono;font-size:10.5px;letter-spacing:0.24em;color:#FE6453">{{ i.kicker }}</span>
                   
                   <span style="font-size:21px;font-weight:500;line-height:1.2;letter-spacing:0">{{ i.label }}</span><span style="font-size:14px;font-weight:400;line-height:1.5;letter-spacing:0.02em;color:#6E6E6E">{{ i.note }}</span>
@@ -690,6 +718,7 @@ const CARDS = (h, items, per) => ({ t: 'cards', h, items, per: per || 3 });
 const LIST = (h, meta, items, noThumb) => ({ t: 'list', h, meta, items, noThumb: !!noThumb });
 const FORM = (h, items) => ({ t: 'form', h, items });
 const FIG = (h, ph, cap) => ({ t: 'figure', h, ph, cap });
+const CREST = (h, intro, items) => ({ t: 'crest', h, intro, items });
 const NEXT = (h, items) => ({ t: 'next', h, items });
 const TAGS = (h, tags) => ({ t: 'tags', h, tags });
 const FIGGRID = (h, figs) => ({ t: 'figgrid', h, figs });
@@ -950,7 +979,7 @@ const PAGES = {
       LIST('Support & collaborations', 'FUNDERS AND INSTITUTIONAL PARTNERS', [
         c('National Geographic Society', 'Wayfinder Award · Explorer support.', 'Funder logo (light background)', 'GRANT', 'funding', 'https://www.nationalgeographic.org/society/'),
         c('National Science Foundation', 'EAGER award — long-term soil biogeochemistry impacts of plantation agriculture.', 'Funder logo (light background)', 'GRANT', 'funding', 'https://www.nsf.gov/awardsearch/showAward?AWD_ID=2347365'),
-        c('Simons Foundation · Science Sandbox', 'Support for the Liberation Ecology Field Course and Eco Afro Futures.', 'Funder logo (light background)', 'GRANT', 'funding', 'https://www.simonsfoundation.org/science-society-culture/science-sandbox/'),
+        c('Simons Foundation · Science Sandbox', 'Support for the Critical Ecology Field Academy and Eco Afro Futures.', 'Funder logo (light background)', 'GRANT', 'funding', 'https://www.simonsfoundation.org/science-society-culture/science-sandbox/'),
         c('Wilburforce Foundation', 'Grant support.', 'Funder logo (light background)', 'GRANT', 'funding'),
         c('Peninsula Open Space Trust', 'Eco Afro Futures Initiative support.', 'Funder logo (light background)', 'PARTNER', 'funding', 'https://openspacetrust.org/'),
         c('UCLA Institute of the Environment and Sustainability', 'Diversity programme collaboration.', 'Partner logo', 'PARTNER', 'funding', 'https://www.ioes.ucla.edu/diversity/'),
@@ -984,7 +1013,7 @@ const PAGES = {
       P('', 'Soil is where the record of land use is held. Our field and laboratory work reads it.', '460px', 'dune-bush-desert'),
       LINEAGE('Our Intellectual Lineage', 'Twenty-nine thinkers, institutions and programs that have influenced the formation of the Critical Ecology Lab. \nExplore the map: hover or tap any node to read what it contributed, and use the cluster names to move between categories.'),
       LIST('Major funders', '', [
-        c('Simons Foundation · Science Sandbox', 'Support for the Liberation Ecology Field Course and Eco Afro Futures.', 'Funder logo', 'FUNDER', 'our-story', 'https://www.simonsfoundation.org/science-society-culture/science-sandbox/'),
+        c('Simons Foundation · Science Sandbox', 'Support for the Critical Ecology Field Academy and Eco Afro Futures.', 'Funder logo', 'FUNDER', 'our-story', 'https://www.simonsfoundation.org/science-society-culture/science-sandbox/'),
         c('National Science Foundation', 'EAGER award — long-term soil biogeochemistry impacts of plantation agriculture.', 'Funder logo', 'FUNDER', 'our-story', 'https://www.nsf.gov/awardsearch/showAward?AWD_ID=2347365'),
         c('Libra Foundation', 'Grant support.', 'Funder logo', 'FUNDER', 'our-story', 'https://www.thelibrafoundation.org'),
         c('Wilburforce Foundation', 'Grant support.', 'Funder logo', 'FUNDER', 'our-story', 'https://wilburforce.org'),
@@ -1098,33 +1127,40 @@ const PAGES = {
     blocks: [
       T('The pedagogy', 'Our vision merges scientific training with decolonial and anti-oppression theory/praxis in the legacy of the Freedom Schools of the U.S. Civil Rights Movement. We teach ecological systems thinking, critical analysis of power structures, and field research skills, while building a reflexive and affirming environment that centers the knowledge, experiences and healing of Black, Indigenous and people of color.', 'Through its courses, CEL readies the next generation of environmental professionals to pursue ecological truth telling and respond boldly to planetary and humanitarian crisis.'),
       CARDS('Tracks', [
-        c('Liberation Ecology Field Academy', 'The immersive flagship training program linking ecological and social theory with technical scientific research practices.', 'LEFA cohort photo', 'PROGRAM', 'lefa'),
+        Object.assign(c('Critical Ecology Field Academy', 'The immersive flagship training program linking ecological and social theory with technical scientific research practices.', 'Critical Ecology Field Academy crest', 'PROGRAM', 'cefa', undefined, 'logo/crest/cefa-crest-wide-positive.svg'), { fit: 'contain', bg: '#D9D8FD', pad: '0' }),
         c('Critical Ecology EDU', 'Fee-based e-courses. Self-paced, open to anyone — no application required.', 'Course still or screen', 'E-COURSES', 'academic-training')
       ], 2),
       LIST('Past courses', 'MOST RECENT FIRST', [
         c('Liberation Ecology International Course', 'Center for Planetary Pedagogies (C4PP) · online course.', 'Course key image', 'TAUGHT', 'academic-training', 'https://www.centerforplanetarypedagogies.org/courses/liberation-ecology', undefined, 'Offered through a partnership with the Center for Planetary Pedagogies (C4PP): an introduction to Critical Ecological thought as both a science and an analytical framework— how ecological research can engage with liberation by quantifying the impacts of power disparities.', '2025-01-01'),
-        c('Liberation Ecology Field Course', 'Critical Ecology Lab · field cohort.', 'LEFA 2025 cohort photo', 'TAUGHT', 'lefa', undefined, 'lefa-cohort-group.jpg', 'The 2025 cohort of the field course, linking ecological and social theory with technical field research practice.', '2025-06-01'),
-        c('Liberation Ecology Field Course', 'Critical Ecology Lab · field cohort.', 'LEFA 2023 cohort photo', 'TAUGHT', 'lefa', undefined, 'lefa-field-seminar.jpg', 'The inaugural 2023 cohort of the field course.', '2023-06-01')
+        c('Critical Ecology Field Academy', 'Critical Ecology Lab · field cohort.', 'CEFA 2025 cohort photo', 'TAUGHT', 'cefa', undefined, 'lefa-cohort-group.jpg', 'The 2025 cohort of the Field Academy, linking ecological and social theory with technical field research practice.', '2025-06-01'),
+        c('Critical Ecology Field Academy', 'Critical Ecology Lab · field cohort.', 'CEFA 2023 cohort photo', 'TAUGHT', 'cefa', undefined, 'lefa-field-seminar.jpg', 'The inaugural 2023 cohort of the Field Academy.', '2023-06-01')
       ])
     ] },
-  lefa: { kicker: 'PROGRAMS', title: 'Critical Ecology Field Academy (CEFA)', parent: 'academic-training',
+  cefa: { kicker: 'PROGRAMS', title: 'Critical Ecology Field Academy (CEFA)', parent: 'academic-training',
     stand: 'The Critical Ecology Field Academy prepares early-career adults working in environment-related fields to better understand and mitigate the climate crisis by addressing the roles of power and inequality shaping ecosystems and society.',
-    slot: 'LEFA cohort in the field',
+    slot: 'CEFA cohort in the field',
     blocks: [
       LIST('Learn more', 'VIDEO', [
-        c('Watch this video to learn more', 'A short introduction to the Field Academy.', 'Video still', 'WATCH', 'lefa', 'https://youtu.be/3b3SopUDFSI?si=vAKPaw_bMh65jJTg', 'https://img.youtube.com/vi/3b3SopUDFSI/maxresdefault.jpg')
+        c('Watch this video to learn more', 'A short introduction to the Field Academy.', 'Video still', 'WATCH', 'cefa', 'https://youtu.be/3b3SopUDFSI?si=vAKPaw_bMh65jJTg', 'https://img.youtube.com/vi/3b3SopUDFSI/maxresdefault.jpg')
       ]),
       PAIR('Program description', 'Cohort at work', [
         'The Critical Ecology Field Academy (CEFA) aims to prepare young adults working in environment-related fields to better understand and mitigate the climate crisis by addressing the role of racial capitalism and social inequality shaping ecosystems and society. The course integrates technical and historical knowledge of local and global environmental change phenomena; methods for environmental analysis; critical social theory of environmental change; and inner work to repair the harmful effects of interpersonal and structural social injustices and build emotional resilience and dignity.',
         'Our vision merges scientific training with decolonial and anti-oppression theory/praxis in the legacy of the Freedom Schools of the U.S. Civil Rights Movement. CEFA teaches ecological systems thinking, critical analysis of power structures, field research skills, while building a reflexive and affirming environment that centers the knowledge, experiences and healing of Black, Indigenous and people of color.',
-        'Experience with the outdoors (hiking, camping, etc.) is NOT required for participation. LEFC is intended to be accessible to all levels of comfort with the outdoors and levels of ability.'
+        'Experience with the outdoors (hiking, camping, etc.) is NOT required for participation. CEFA is intended to be accessible to all levels of comfort with the outdoors and levels of ability.'
       ], false, 'lefa-cohort-group.jpg'),
       P('Cohort seminar in the field', '', undefined, 'lefa-field-seminar.jpg'),
+      CREST('The crest', 'The crest is the education mark of the Critical Ecology Lab. Each quarter of the shield stands for one commitment of the Academy, and the banner carries its motto.', [
+        { k: 'OPEN BOOK', v: 'Study. The Academy teaches critical social theory and the history of how ecosystems were reorganized, alongside the science.' },
+        { k: 'STEM', v: 'Earth systems. The cross-section of a stem stands for the way a plant connects the atmosphere and aquatic systems to land. Its pattern is shared with the Critical Ecology Lab mark.' },
+        { k: 'OAK AND WATER', v: 'Place. Valley oak leaves and an acorn rest on the ground above flowing groundwater. The valley oak is native to California, where the field sessions take place, and the water stands for the processes below the surface that shape a landscape.' },
+        { k: 'DRINKING GOURD', v: 'Freedom and justice. The Drinking Gourd is the Big Dipper, the constellation in the song \u201CFollow the Drinking Gourd,\u201D which is associated with the journeys of enslaved people toward freedom in the North. The constellation is tilted, and the North Star stands apart from it.' },
+        { k: 'THE MOTTO', v: 'Oecologia ad libertatem means ecology for freedom. Latin has a long history in western science and now serves as a common language for communicating biology across cultures, so we use it here. We recognize that as science is decolonized and extends beyond western traditions, the dominant language of science should and will change, and the language of this motto may change with it.' }
+      ]),
       LIST('Foundations', 'GOALS · OVERVIEW · ELIGIBILITY', [
-        c('Course goals', '', 'Cohort in discussion', 'GOALS', 'lefa', undefined, undefined, 'Apply analytic and field skills to pursue questions that unite BIPOC experiences with patterns of ecological change in order to dismantle persistent colonial systems. Seek ways to be good ancestors and descendants in the face of social and planetary crisis. Heal from ecological trauma and reclaim a relationship with nature that is a foundation for personal, environmental, epistemic, and political transformation.'),
-        c('Course overview', '', 'Field lesson', 'STRUCTURE', 'lefa', undefined, undefined, 'Four virtual sessions providing orientation, introducing critical ecological theory, addressing and developing trust among educators and students. Four field-based day-long lessons and two overnight camping trips in locations ranging from old growth redwood forests to urban coastlines. Reading and writing assignments on core concepts of ecological and climate science, liberation theories, and hands-on data collection methodology. Further details to be announced.'),
-        c('Eligibility', '', 'Applicant portrait', 'APPLY', 'lefa', undefined, undefined, 'The course seeks applicants who demonstrate that they have thought deeply about their identity and positionality in relation to the unfolding of the current environmental crisis; a specific problem or question at the intersection of environmental change and social justice that they are committed to addressing; and the social and planetary future they wish to help build. We strongly encourage applications from people who are from socially marginalized backgrounds and who are historically underrepresented in the natural sciences, including but not limited to queer, trans, non-binary, Black, Indigenous, people of color, and disabled people.'),
-        c('2023 Program', '', 'Cohort photo', 'PAST', 'lefa', 'https://www.criticalecologylab.org/field-course-2023', undefined, undefined, '2023')
+        c('Course goals', '', 'Cohort in discussion', 'GOALS', 'cefa', undefined, undefined, 'Apply analytic and field skills to pursue questions that unite BIPOC experiences with patterns of ecological change in order to dismantle persistent colonial systems. Seek ways to be good ancestors and descendants in the face of social and planetary crisis. Heal from ecological trauma and reclaim a relationship with nature that is a foundation for personal, environmental, epistemic, and political transformation.'),
+        c('Course overview', '', 'Field lesson', 'STRUCTURE', 'cefa', undefined, undefined, 'Four virtual sessions providing orientation, introducing critical ecological theory, addressing and developing trust among educators and students. Four field-based day-long lessons and two overnight camping trips in locations ranging from old growth redwood forests to urban coastlines. Reading and writing assignments on core concepts of ecological and climate science, liberation theories, and hands-on data collection methodology. Further details to be announced.'),
+        c('Eligibility', '', 'Applicant portrait', 'APPLY', 'cefa', undefined, undefined, 'The course seeks applicants who demonstrate that they have thought deeply about their identity and positionality in relation to the unfolding of the current environmental crisis; a specific problem or question at the intersection of environmental change and social justice that they are committed to addressing; and the social and planetary future they wish to help build. We strongly encourage applications from people who are from socially marginalized backgrounds and who are historically underrepresented in the natural sciences, including but not limited to queer, trans, non-binary, Black, Indigenous, people of color, and disabled people.'),
+        c('2023 Program', '', 'Cohort photo', 'PAST', 'cefa', 'https://www.criticalecologylab.org/field-course-2023', undefined, undefined, '2023')
       ]),
       T('What participants say', '"[The course] changed my perspective on what is possible in my own journey ... That little piece of knowledge is an invaluable gift and I cannot thank CEL enough for giving me that. I know it\u2019ll serve us all well as we change the world. I\u2019ll carry it with me always." — 2023 Course Participant', '"This course was life-changing in so many ways, I can\u2019t even begin to count how many seeds of inspirations this course has planted. But overall, I\u2019m taking away the friendships I made here and a large community of people ready to collectively build together." — 2023 Course Participant'),
       T('With support from', 'Simons Foundation, Science Sandbox.'),
@@ -1138,7 +1174,7 @@ const PAGES = {
         c('Liberation Ecology', 'Online course · offered with the Center for Planetary Pedagogies (C4PP).', 'Course key image', 'PAST', 'courses', 'https://www.centerforplanetarypedagogies.org/courses/liberation-ecology', undefined, 'An introduction to Critical Ecological thought as both a science and an analytical framework— how ecological research can engage with liberation by quantifying the impacts of power disparities.', '2025'),
         c('PLACEHOLDER — no standing course catalogue yet', 'Add length, format and level as courses are published.', 'Course key image', 'PLACEHOLDER', 'courses')
       ]),
-      T('Access and scholarships', 'PLACEHOLDER — add a scholarship and fee-waiver policy. The Liberation Ecology Field Course is free to participants and supported by the Simons Foundation.')
+      T('Access and scholarships', 'PLACEHOLDER — add a scholarship and fee-waiver policy. The Critical Ecology Field Academy is free to participants and supported by the Simons Foundation.')
     ] },
   'eco-afro': { kicker: 'PROGRAMS', title: 'Eco Afro Futures Platform', parent: 'programs',
     stand: 'Sharing climate knowledge to build abundant futures.',
@@ -1519,7 +1555,7 @@ const ROUTE_IMG = {
   donate: ['hands-soil', 'farmworkers-harvest', 'river-meander-mist', 'tree-canopy', 'roots-forest-floor'],
   programs: ['field-team-understory', 'soil-sorting-roots', 'seedling-trays', 'city-crossing', 'vineyard-harvest'],
   'academic-training': ['soil-sorting-roots', 'researcher-microscope', 'stem-section-vascular', 'seedling-trays', 'lab-portrait-wide', 'field-mapping'],
-  lefa: ['field-team-understory', 'quadrat-gas-sampling', 'coastal-ridge-hike', 'river-palms-aerial', 'damselfly-shade', 'hands-soil', 'cane-rows-sunlit', 'soil-samples-bagged', 'field-mapping'],
+  cefa: ['field-team-understory', 'quadrat-gas-sampling', 'coastal-ridge-hike', 'river-palms-aerial', 'damselfly-shade', 'hands-soil', 'cane-rows-sunlit', 'soil-samples-bagged', 'field-mapping'],
   courses: ['researcher-microscope', 'stomata-microscope', 'cell-micrograph', 'tortoise-beetle-leaf', 'leaf-veins', 'bee-pollinator', 'field-mapping'],
   'eco-afro': ['riverside-village-fog', 'sugarcane-dusk', 'mangrove-boats-aerial', 'city-crossing', 'river-palms-aerial', 'vineyard-harvest', 'cane-rows-sunlit', 'farmworkers-harvest'],
   'public-events': ['city-crossing', 'field-team-processing', 'lab-portrait-seated', 'riverside-village-fog', 'coastal-ridge-hike', 'farmworkers-harvest'],
@@ -1645,7 +1681,8 @@ class Component extends DCLogic {
   componentDidMount() {
     if (typeof window === 'undefined') return;
     this._onHash = () => {
-      const id = (location.hash || '').replace(/^#\/?/, '') || 'home';
+      let id = (location.hash || '').replace(/^#\/?/, '') || 'home';
+      if (id === 'lefa') { id = 'cefa'; history.replaceState(null, '', '#/cefa'); }
       if ((id === 'home' || PAGES[id]) && id !== this.state.route) {
         this.setState({ route: id, mega: null, menuOpen: false });
         this.scrollTop();
@@ -1809,6 +1846,7 @@ class Component extends DCLogic {
       const dir = this.state.sortDirs && this.state.sortDirs[sortKey] ? this.state.sortDirs[sortKey] : 'desc';
       const bImg = (b.t === 'photo' || b.t === 'pair') ? (b.img ? P_(b.img) : nextImg()) : undefined;
       const out = {
+        isCrest: b.t === 'crest', crestIntro: b.intro || '', crestItems: b.t === 'crest' ? b.items : [],
         isText: b.t === 'text', isPhoto: b.t === 'photo', isPair: b.t === 'pair', isCards: b.t === 'cards',
         isList: b.t === 'list', isForm: b.t === 'form', isFigure: b.t === 'figure', isNext: b.t === 'next',
         isTags: b.t === 'tags', tags: b.tags || [],
@@ -1844,6 +1882,7 @@ class Component extends DCLogic {
               ? (e => { e.preventDefault(); this.setState({ notice: true }); })
               : this.go(isDraft(it.to) ? 'coming-soon' : it.to),
           src: itImg,
+          fit: it.fit || 'cover', bg: it.bg || (it.fit === 'contain' ? '#F4F4F4' : '#E1E1E1'), pad: it.pad || (it.fit === 'contain' ? '22px 0' : '0'),
           cred: itImg ? credOf(itImg) : undefined
         }); })
       };
@@ -1895,12 +1934,13 @@ class Component extends DCLogic {
       isHome: route === 'home', isPage: route !== 'home',
       // CEFA 2027 application: closes 14 Dec 2026, 11:59 PM Pacific (= 15 Dec 07:59 UTC). Both blocks hide after.
       cefaOpen: Date.now() < Date.UTC(2026, 11, 15, 7, 59, 59),
-      cefaApply: route === 'lefa' && Date.now() < Date.UTC(2026, 11, 15, 7, 59, 59),
-      goCefa: this.go('lefa'),
+      cefaApply: route === 'cefa' && Date.now() < Date.UTC(2026, 11, 15, 7, 59, 59),
+      goCefa: this.go('cefa'),
       homeSplit: home === 'split', homeFull: home === 'fullbleed', homeMosaic: home === 'mosaic',
       ...nlVals,
       navItems, navSections, crumbs,
       pageKicker: page ? page.kicker : '', pageTitle: page ? page.title : '',
+      pageCrest: route === 'cefa', pageNoCrest: route !== 'cefa',
       pageStandfirst: page ? page.stand : '',
       pageTint: (SECTION_COLOR[topId] || ['#FE6453', '#FFFFFF'])[1],
       pageInk: (SECTION_COLOR[topId] || ['#FE6453', '#FFFFFF'])[0],
