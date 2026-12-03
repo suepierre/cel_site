@@ -187,6 +187,7 @@ a:hover{color:#FE6453}
     <section style="padding:clamp(40px,4.6vw,68px) clamp(20px,2.6vw,40px);border-bottom:1px solid #D8D8D8;background:#000000;color:#FFFFFF">
       <div data-m="one" style="max-width:1560px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,3.6vw,64px);align-items:end">
         <div style="display:flex;flex-direction:column;gap:18px">
+          <img src="./logo/crest/cefa-crest-label-reversed.svg" alt="Critical Ecology Field Academy crest" style="display:block;align-self:flex-start;height:clamp(220px,20vw,300px);width:auto;margin-bottom:6px">
           <span style="font-family:ResidenzMono;font-size:11px;letter-spacing:0.28em;color:#CEE13E">APPLICATIONS OPEN · CEFA 2027</span>
           <h2 style="margin:0;font-size:clamp(26px,2.8vw,42px);line-height:1.1;font-family:'ABC Gramercy Display','ABC Gramercy',Georgia,serif;font-weight:500;letter-spacing:0;text-wrap:pretty">The Critical Ecology Field Academy is accepting applications.</h2>
           <p style="margin:0;font-size:clamp(15px,1.2vw,18px);line-height:1.45;color:#D8D8D8;max-width:56ch;text-wrap:pretty">A 16-week incubator where professionals learn critical ecology, the study of how power shapes environmental outcomes, and apply it to their own work.</p>
@@ -313,6 +314,9 @@ a:hover{color:#FE6453}
   <section style="padding:clamp(24px,2.6vw,38px) clamp(20px,2.6vw,40px) clamp(36px,4vw,60px);border-bottom:1px solid #D8D8D8;background:{{ pageTint }}">
     <div data-m="one" style="max-width:1560px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,3.6vw,56px);align-items:end">
       <div style="display:flex;flex-direction:column;gap:20px">
+        <sc-if value="{{ pageCrest }}" hint-placeholder-val="{{ false }}">
+          <img src="./logo/crest/cefa-crest-label-positive.svg" alt="Critical Ecology Field Academy crest" style="display:block;align-self:flex-start;height:clamp(220px,20vw,300px);width:auto">
+        </sc-if>
         <span style="font-family:ResidenzMono;font-size:11px;letter-spacing:0.3em;color:{{ pageInk }}">{{ pageKicker }}</span>
         <h1 style="margin:0;font-size:clamp(32px,3.9vw,64px);line-height:1.1;font-family:'ABC Gramercy Display','ABC Gramercy',Georgia,serif;font-weight:500;letter-spacing:0;text-wrap:pretty">{{ pageTitle }}</h1><p style="margin:0;font-size:18px;line-height:1.2;font-weight:400;letter-spacing:0;color:#313131;max-width:54ch;text-wrap:pretty">{{ pageStandfirst }}</p>
         
@@ -420,7 +424,7 @@ a:hover{color:#FE6453}
             <div data-m="cards" style="display:grid;grid-template-columns:{{ b.grid }};gap:22px">
               <sc-for list="{{ b.items }}" as="i" hint-placeholder-count="3">
                 <a href="#" onClick="{{ i.go }}" style="display:flex;flex-direction:column;gap:15px;transition:transform .3s;cursor:{{ i.cursor }}" style-hover="transform:{{ i.lift }}">
-                  <div style="height:230px;overflow:hidden;background:#E1E1E1"><image-slot id="{{ i.slot }}" shape="rect" fit="cover" src="{{ i.src }}" credit="{{ i.cred }}" placeholder="{{ i.ph }}"></image-slot></div>
+                  <div style="height:230px;box-sizing:border-box;padding:{{ i.pad }};overflow:hidden;background:{{ i.bg }}"><image-slot id="{{ i.slot }}" shape="rect" fit="{{ i.fit }}" src="{{ i.src }}" credit="{{ i.cred }}" placeholder="{{ i.ph }}"></image-slot></div>
                   <span style="font-family:ResidenzMono;font-size:10.5px;letter-spacing:0.24em;color:#FE6453">{{ i.kicker }}</span>
                   
                   <span style="font-size:21px;font-weight:500;line-height:1.2;letter-spacing:0">{{ i.label }}</span><span style="font-size:14px;font-weight:400;line-height:1.5;letter-spacing:0.02em;color:#6E6E6E">{{ i.note }}</span>
@@ -1098,7 +1102,7 @@ const PAGES = {
     blocks: [
       T('The pedagogy', 'Our vision merges scientific training with decolonial and anti-oppression theory/praxis in the legacy of the Freedom Schools of the U.S. Civil Rights Movement. We teach ecological systems thinking, critical analysis of power structures, and field research skills, while building a reflexive and affirming environment that centers the knowledge, experiences and healing of Black, Indigenous and people of color.', 'Through its courses, CEL readies the next generation of environmental professionals to pursue ecological truth telling and respond boldly to planetary and humanitarian crisis.'),
       CARDS('Tracks', [
-        c('Liberation Ecology Field Academy', 'The immersive flagship training program linking ecological and social theory with technical scientific research practices.', 'LEFA cohort photo', 'PROGRAM', 'lefa'),
+        Object.assign(c('Critical Ecology Field Academy', 'The immersive flagship training program linking ecological and social theory with technical scientific research practices.', 'Critical Ecology Field Academy crest', 'PROGRAM', 'lefa', undefined, 'logo/crest/cefa-crest-label-positive.svg'), { fit: 'contain' }),
         c('Critical Ecology EDU', 'Fee-based e-courses. Self-paced, open to anyone — no application required.', 'Course still or screen', 'E-COURSES', 'academic-training')
       ], 2),
       LIST('Past courses', 'MOST RECENT FIRST', [
@@ -1844,6 +1848,7 @@ class Component extends DCLogic {
               ? (e => { e.preventDefault(); this.setState({ notice: true }); })
               : this.go(isDraft(it.to) ? 'coming-soon' : it.to),
           src: itImg,
+          fit: it.fit || 'cover', bg: it.fit === 'contain' ? '#F4F4F4' : '#E1E1E1', pad: it.fit === 'contain' ? '22px 0' : '0',
           cred: itImg ? credOf(itImg) : undefined
         }); })
       };
@@ -1901,6 +1906,7 @@ class Component extends DCLogic {
       ...nlVals,
       navItems, navSections, crumbs,
       pageKicker: page ? page.kicker : '', pageTitle: page ? page.title : '',
+      pageCrest: route === 'lefa',
       pageStandfirst: page ? page.stand : '',
       pageTint: (SECTION_COLOR[topId] || ['#FE6453', '#FFFFFF'])[1],
       pageInk: (SECTION_COLOR[topId] || ['#FE6453', '#FFFFFF'])[0],
