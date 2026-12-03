@@ -395,6 +395,26 @@ a:hover{color:#FE6453}
           </div>
         </sc-if>
 
+        <sc-if value="{{ b.isCrest }}" hint-placeholder-val="{{ false }}">
+          <div data-m="one" style="display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:clamp(28px,4vw,64px);align-items:center">
+            <div style="background:#D9D8FD;display:flex;align-items:center;justify-content:center;padding:clamp(28px,3vw,48px)">
+              <img src="./logo/crest/cel-education-crest-positive.svg" alt="Critical Ecology Field Academy crest" style="display:block;width:100%;max-width:420px;height:auto">
+            </div>
+            <div style="display:flex;flex-direction:column;gap:22px">
+              <h2 style="margin:0;font-size:clamp(23px,2.2vw,32px);line-height:1.1;font-family:'ABC Gramercy Display','ABC Gramercy',Georgia,serif;font-weight:500;letter-spacing:0;text-wrap:pretty">{{ b.h }}</h2>
+              <p style="margin:0;font-family:'ABC Gramercy','ABC Gramercy Display',Georgia,serif;font-size:18px;line-height:1.4;font-weight:350;color:#313131;max-width:60ch;text-wrap:pretty">{{ b.crestIntro }}</p>
+              <div style="display:flex;flex-direction:column;border-top:1px solid #D8D8D8">
+                <sc-for list="{{ b.crestItems }}" as="ci" hint-placeholder-count="5">
+                  <div style="display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid #D8D8D8">
+                    <span style="font-family:ResidenzMono;font-size:10.5px;letter-spacing:0.2em;color:#6E6E6E;line-height:1.6">{{ ci.k }}</span>
+                    <p style="margin:0;font-family:'ABC Gramercy','ABC Gramercy Display',Georgia,serif;font-size:16.5px;line-height:1.4;font-weight:350;color:#313131;text-wrap:pretty">{{ ci.v }}</p>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
         <sc-if value="{{ b.isPhoto }}" hint-placeholder-val="{{ false }}">
           <figure style="margin:0;display:flex;flex-direction:column;gap:14px">
             <div style="height:{{ b.hgt }};overflow:hidden">
@@ -698,6 +718,7 @@ const CARDS = (h, items, per) => ({ t: 'cards', h, items, per: per || 3 });
 const LIST = (h, meta, items, noThumb) => ({ t: 'list', h, meta, items, noThumb: !!noThumb });
 const FORM = (h, items) => ({ t: 'form', h, items });
 const FIG = (h, ph, cap) => ({ t: 'figure', h, ph, cap });
+const CREST = (h, intro, items) => ({ t: 'crest', h, intro, items });
 const NEXT = (h, items) => ({ t: 'next', h, items });
 const TAGS = (h, tags) => ({ t: 'tags', h, tags });
 const FIGGRID = (h, figs) => ({ t: 'figgrid', h, figs });
@@ -1128,6 +1149,13 @@ const PAGES = {
         'Experience with the outdoors (hiking, camping, etc.) is NOT required for participation. LEFC is intended to be accessible to all levels of comfort with the outdoors and levels of ability.'
       ], false, 'lefa-cohort-group.jpg'),
       P('Cohort seminar in the field', '', undefined, 'lefa-field-seminar.jpg'),
+      CREST('The crest', 'The crest is the education mark of the Critical Ecology Lab. Each quarter of the shield stands for one commitment of the Academy, and the banner carries its motto.', [
+        { k: 'OPEN BOOK', v: 'Study. The Academy teaches critical social theory and the history of how ecosystems were reorganized, alongside the science.' },
+        { k: 'PLANT CELLS', v: 'Ecological science. The cross-section of a plant stem shares its cellular pattern with the Critical Ecology Lab mark and stands for the methods the Academy trains participants to use.' },
+        { k: 'OAK AND WATER', v: 'Place. Valley oak leaves and an acorn rest on the ground above flowing groundwater. The valley oak is native to California, where the field sessions take place, and the water stands for the processes below the surface that shape a landscape.' },
+        { k: 'DRINKING GOURD', v: 'Freedom and justice. The Drinking Gourd is the Big Dipper, the constellation in the song \u201CFollow the Drinking Gourd,\u201D which is associated with the journeys of enslaved people toward freedom in the North. The constellation is tilted, and the North Star stands apart from it.' },
+        { k: 'THE MOTTO', v: 'Oecologia ad libertatem means ecology for freedom. It states what the Academy trains participants to work toward.' }
+      ]),
       LIST('Foundations', 'GOALS · OVERVIEW · ELIGIBILITY', [
         c('Course goals', '', 'Cohort in discussion', 'GOALS', 'lefa', undefined, undefined, 'Apply analytic and field skills to pursue questions that unite BIPOC experiences with patterns of ecological change in order to dismantle persistent colonial systems. Seek ways to be good ancestors and descendants in the face of social and planetary crisis. Heal from ecological trauma and reclaim a relationship with nature that is a foundation for personal, environmental, epistemic, and political transformation.'),
         c('Course overview', '', 'Field lesson', 'STRUCTURE', 'lefa', undefined, undefined, 'Four virtual sessions providing orientation, introducing critical ecological theory, addressing and developing trust among educators and students. Four field-based day-long lessons and two overnight camping trips in locations ranging from old growth redwood forests to urban coastlines. Reading and writing assignments on core concepts of ecological and climate science, liberation theories, and hands-on data collection methodology. Further details to be announced.'),
@@ -1817,6 +1845,7 @@ class Component extends DCLogic {
       const dir = this.state.sortDirs && this.state.sortDirs[sortKey] ? this.state.sortDirs[sortKey] : 'desc';
       const bImg = (b.t === 'photo' || b.t === 'pair') ? (b.img ? P_(b.img) : nextImg()) : undefined;
       const out = {
+        isCrest: b.t === 'crest', crestIntro: b.intro || '', crestItems: b.t === 'crest' ? b.items : [],
         isText: b.t === 'text', isPhoto: b.t === 'photo', isPair: b.t === 'pair', isCards: b.t === 'cards',
         isList: b.t === 'list', isForm: b.t === 'form', isFigure: b.t === 'figure', isNext: b.t === 'next',
         isTags: b.t === 'tags', tags: b.tags || [],
