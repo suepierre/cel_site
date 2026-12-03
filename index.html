@@ -277,10 +277,10 @@ a:hover{color:#FE6453}
             <p style="margin:0;font-size:17px;line-height:1.5;color:#313131">Thank you — you are on the list. Watch for a confirmation email.</p>
           </sc-if>
           <sc-if value="{{ nlError }}" hint-placeholder-val="{{ false }}">
-            <p style="margin:0;font-size:15px;line-height:1.5;color:#313131">That did not go through. Please write to <a href="mailto:criticalecologylab@inquiringsystems.org">criticalecologylab@inquiringsystems.org</a> and we will add you.</p>
+            <p style="margin:0;font-size:15px;line-height:1.5;color:#313131">That did not go through. Please write to <a href="mailto:hello@criticalecologylab.org">hello@criticalecologylab.org</a> and we will add you.</p>
           </sc-if>
           <sc-if value="{{ nlSetup }}" hint-placeholder-val="{{ false }}">
-            <p style="margin:0;font-size:17px;line-height:1.5;color:#313131">To join the newsletter, write to <a href="mailto:criticalecologylab@inquiringsystems.org">criticalecologylab@inquiringsystems.org</a>.</p>
+            <p style="margin:0;font-size:17px;line-height:1.5;color:#313131">To join the newsletter, write to <a href="mailto:hello@criticalecologylab.org">hello@criticalecologylab.org</a>.</p>
           </sc-if>
         </div>
       </div>
@@ -511,10 +511,10 @@ a:hover{color:#FE6453}
                 <p style="margin:0;font-size:16px;line-height:1.5;color:#313131">Thank you — your message is with us. We reply to most enquiries within a week.</p>
               </sc-if>
               <sc-if value="{{ cfError }}" hint-placeholder-val="{{ false }}">
-                <p style="margin:0;font-size:15px;line-height:1.5;color:#313131">That did not send. Please write to <a href="mailto:criticalecologylab@inquiringsystems.org">criticalecologylab@inquiringsystems.org</a>.</p>
+                <p style="margin:0;font-size:15px;line-height:1.5;color:#313131">That did not send. Please write to <a href="mailto:hello@criticalecologylab.org">hello@criticalecologylab.org</a>.</p>
               </sc-if>
               <sc-if value="{{ cfSetup }}" hint-placeholder-val="{{ false }}">
-                <p style="margin:0;font-size:16px;line-height:1.5;color:#313131">Write to us at <a href="mailto:criticalecologylab@inquiringsystems.org">criticalecologylab@inquiringsystems.org</a>.</p>
+                <p style="margin:0;font-size:16px;line-height:1.5;color:#313131">Write to us at <a href="mailto:hello@criticalecologylab.org">hello@criticalecologylab.org</a>.</p>
               </sc-if>
             </div>
           </div>
@@ -626,10 +626,10 @@ a:hover{color:#FE6453}
           <p style="margin:0;font-size:15px;line-height:1.5;color:#CEE13E">Thank you — you are on the list. Watch for a confirmation email.</p>
         </sc-if>
         <sc-if value="{{ nlError }}" hint-placeholder-val="{{ false }}">
-          <p style="margin:0;font-size:14px;line-height:1.5;color:#FE6453">That did not go through. Please write to <a href="mailto:criticalecologylab@inquiringsystems.org" style="color:#FE6453">criticalecologylab@inquiringsystems.org</a> and we will add you.</p>
+          <p style="margin:0;font-size:14px;line-height:1.5;color:#FE6453">That did not go through. Please write to <a href="mailto:hello@criticalecologylab.org" style="color:#FE6453">hello@criticalecologylab.org</a> and we will add you.</p>
         </sc-if>
         <sc-if value="{{ nlSetup }}" hint-placeholder-val="{{ false }}">
-          <p style="margin:0;font-size:14px;line-height:1.5;color:#9A9A9A">To join the newsletter, write to <a href="mailto:criticalecologylab@inquiringsystems.org" style="color:#FFFFFF">criticalecologylab@inquiringsystems.org</a>.</p>
+          <p style="margin:0;font-size:14px;line-height:1.5;color:#9A9A9A">To join the newsletter, write to <a href="mailto:hello@criticalecologylab.org" style="color:#FFFFFF">hello@criticalecologylab.org</a>.</p>
         </sc-if>
       </div>
     </div>
@@ -1043,7 +1043,7 @@ const PAGES = {
     stand: 'Standfirst — everything a journalist needs, in one place.',
     slot: 'Press kit flat-lay — logos and printed matter',
     blocks: [
-      T('Media enquiries', 'Write to criticalecologylab@inquiringsystems.org. For speaking requests, use the speaker inquiry route on the contact page.', 'PLACEHOLDER — add expected turnaround, interview availability and languages.'),
+      T('Media enquiries', 'Write to hello@criticalecologylab.org. For speaking requests, use the speaker inquiry route on the contact page.', 'PLACEHOLDER — add expected turnaround, interview availability and languages.'),
       LIST('Downloads', 'LOGOS · PHOTOGRAPHY · BOILERPLATE', [
         c('Logo pack', 'SVG and PNG · light and dark lockups.', 'Logo lockup on flat colour', 'DOWNLOAD', 'press-kit'),
         c('Approved photography', 'High-resolution field and portrait images, with credits.', 'Contact sheet', 'DOWNLOAD', 'press-kit'),
@@ -1440,7 +1440,7 @@ const PAGES = {
     stand: 'This page is being written. Check back shortly, or write to us and we will point you to what exists in the meantime.',
     slot: 'SPLASH — field or lab scene',
     blocks: [
-      T('In the meantime', 'Our research, programs and publications are described across the rest of the site. If you were looking for something specific, we are glad to help you find it.', 'Write to criticalecologylab@inquiringsystems.org.'),
+      T('In the meantime', 'Our research, programs and publications are described across the rest of the site. If you were looking for something specific, we are glad to help you find it.', 'Write to hello@criticalecologylab.org.'),
       NEXT('ELSEWHERE ON THE SITE', [{ label: 'Research', to: 'research' }, { label: 'Programs', to: 'programs' }, { label: 'Contact', to: 'contact' }])
     ] },
   contact: { kicker: 'CONTACT', title: 'Contact', parent: null,
@@ -1456,7 +1456,7 @@ const PAGES = {
         c('LinkedIn', 'Critical Ecology Lab · roles, partnerships, publications.', 'Feed screenshot', 'FOLLOW', 'contact', 'https://www.linkedin.com/company/critical-ecology-lab/'),
         c('YouTube', '@criticalecologylab · explainers, talks, recordings.', 'Video thumbnail grid', 'SUBSCRIBE', 'contact', 'https://www.youtube.com/@criticalecologylab')
       ]),
-      T('Reach us', 'criticalecologylab@inquiringsystems.org', 'Critical Ecology Lab, c/o Inquiring Systems Inc., 1275 4th Street #371, Santa Rosa, CA 95404', 'Critical Ecology Lab is a fiscally sponsored 501(c)3 nonprofit organization. Our fiscal sponsor is Inquiring Systems Inc.'),
+      T('Reach us', 'hello@criticalecologylab.org', 'Critical Ecology Lab, c/o Inquiring Systems Inc., 1275 4th Street #371, Santa Rosa, CA 95404', 'Critical Ecology Lab is a fiscally sponsored 501(c)3 nonprofit organization. Our fiscal sponsor is Inquiring Systems Inc.'),
       LIST('Specific enquiries', 'THREE ROUTES', [
         c('Speaker inquiry', 'Invite Dr. Suzanne Pierre or a lab member to speak.', 'Speaking engagement photo', 'BOOKING', 'contact', 'https://www.criticalecologylab.org/speaker-inquiry'),
         c('Become an Eco Afro Futures partner', 'Partnership across the EAF Summit, Commons and Network.', 'Summit photograph', 'PARTNER', 'eco-afro'),
